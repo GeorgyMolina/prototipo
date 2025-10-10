@@ -92,6 +92,11 @@ export default function Containers() {
         sensor: form.sensor,
         llegada: form.llegada,
         producto: form.producto.trim(),
+        minimaT: form.producto.trim(),
+        maximaT: form.producto.trim(),
+        O2: form.producto.trim(),
+        humedad: form.producto.trim(),
+        maximoE: form.producto.trim(),
       }
       setRows(prev => [newRow, ...prev])
       setSaving(false)
@@ -148,7 +153,7 @@ export default function Containers() {
           </>
         }
       >
-        <form onSubmit={onSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <form onSubmit={onSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
           <div>
             <label className="text-xs text-base-sub">Identificador</label>
             <input
@@ -186,6 +191,56 @@ export default function Containers() {
               value={form.producto}
               onChange={onChange}
               placeholder="Alimento"
+              className="mt-1 w-full rounded-lg bg-slate-800/60 border border-slate-700 px-3 py-2 outline-none"
+            />
+          </div>
+          <div>
+            <label className="text-xs text-base-sub">Temperatura Mínima (°C)</label>
+            <input
+              name="minimaT"
+              value={form.minimaT}
+              onChange={onChange}
+              placeholder="X °C"
+              className="mt-1 w-full rounded-lg bg-slate-800/60 border border-slate-700 px-3 py-2 outline-none"
+            />
+          </div>
+          <div>
+            <label className="text-xs text-base-sub">Temperatura Máxima (°C)</label>
+            <input
+              name="maximaT"
+              value={form.maximaT}
+              onChange={onChange}
+              placeholder="X °C"
+              className="mt-1 w-full rounded-lg bg-slate-800/60 border border-slate-700 px-3 py-2 outline-none"
+            />
+          </div>
+          <div>
+            <label className="text-xs text-base-sub">Porcentaje Humedad</label>
+            <input
+              name="humedad"
+              value={form.humedad}
+              onChange={onChange}
+              placeholder="X %"
+              className="mt-1 w-full rounded-lg bg-slate-800/60 border border-slate-700 px-3 py-2 outline-none"
+            />
+          </div>
+          <div>
+            <label className="text-xs text-base-sub">Porcentaje Oxígeno</label>
+            <input
+              name="O2"
+              value={form.O2}
+              onChange={onChange}
+              placeholder="X %"
+              className="mt-1 w-full rounded-lg bg-slate-800/60 border border-slate-700 px-3 py-2 outline-none"
+            />
+          </div>
+          <div>
+            <label className="text-xs text-base-sub">Etileno Máximo (ppm)</label>
+            <input
+              name="maximoE"
+              value={form.maximoE}
+              onChange={onChange}
+              placeholder="X ppm"
               className="mt-1 w-full rounded-lg bg-slate-800/60 border border-slate-700 px-3 py-2 outline-none"
             />
           </div>
